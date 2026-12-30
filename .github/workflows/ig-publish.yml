@@ -1,0 +1,52 @@
+name: Instagram 投稿
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "reels / stories / image / whoami"
+        required: true
+        default: stories
+      url:
+        description: "動画・画像のURL、またはリポジトリ内のパス"
+        required: false
+      caption_file:
+        description: "キャプションのファイル（リポジトリ内のパス）"
+        required: false
+  schedule:
+    - cron: "7 * * * *"   # 毎時7分に予約キューを確認
+
+permissions:
+  contents: write
+
+concurrency: ig-publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 手動投稿
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ "${{ inputs.kind }}" = "whoami" ]; then
+            python3 scripts/ig_publish.py --whoami
+          else
+            args="--kind ${{ inputs.kind }} --url ${{ inputs.url }}"
+            [ -n "${{ inputs.caption_file }}" ] && args="$args --caption-file ${{ inputs.caption_file }}"
+            python3 scripts/ig_publish.py $args
+          fi
+      - name: 予約キュー
+        if: github.event_name == 'schedule'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          [ -n "$IG_ACCESS_TOKEN" ] || { echo "トークン未設定のためスキップ"; exit 0; }
+          [ -f posts/queue.json ] || { echo "キューなし"; exit 0; }
+          python3 scripts/ig_publish.py --queue posts/queue.json
+          if ! git diff --quiet; then
+            git config user.name "ig-bot"; git config user.email "ig-bot@users.noreply.github.com"
+            git commit -am "投稿済みを記録" && git push
+          fi
