@@ -10,8 +10,10 @@
 """
 import argparse, datetime as dt, json, os, sys, time, urllib.parse, urllib.request
 
-API = "https://graph.instagram.com/v23.0"
-TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+# EAA… はFacebook系（統合ログイン/システムユーザー）トークン、IGAA… はInstagramログインのトークン
+API = "https://graph.instagram.com/v23.0" if TOKEN.startswith("IG") else "https://graph.facebook.com/v23.0"
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841464368555198")
 JST = dt.timezone(dt.timedelta(hours=9))
 RAW_BASE = "https://raw.githubusercontent.com/udonmania/udonmania-assets/main/"
 
@@ -33,7 +35,10 @@ def call(method, path, params=None):
 
 
 def ig_user_id():
-    return call("GET", "me", {"fields": "user_id,username"})
+    if "graph.instagram.com" in API:
+        return call("GET", "me", {"fields": "user_id,username"})
+    r = call("GET", IG_USER_ID, {"fields": "id,username"})
+    return {"user_id": r["id"], "username": r.get("username")}
 
 
 def publish(kind, url, caption="", ai_generated=True):
