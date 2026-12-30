@@ -1,0 +1,48 @@
+name: 素材の取り込み（URL→リポジトリ）
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "ダウンロードするファイルのURL（Canvaの書き出しURLなど）"
+        required: true
+      path:
+        description: "保存先パス（例: sns/20261231/reel.mp4）"
+        required: true
+      branch:
+        description: "保存先ブランチ"
+        required: false
+        default: designs-20261227
+
+permissions:
+  contents: write
+
+concurrency: fetch-asset
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: ダウンロードしてコミット
+        env:
+          SRC_URL: ${{ inputs.url }}
+          DEST: ${{ inputs.path }}
+        run: |
+          case "$SRC_URL" in
+            https://export-download.canva.com/*|https://*.canva.com/*) ;;
+            *) echo "許可していないURLです: Canvaの書き出しURLのみ受け付けます"; exit 1;;
+          esac
+          case "$DEST" in
+            sns/*|designs/*|reels/*) ;;
+            *) echo "保存先は sns/ designs/ reels/ 配下のみです"; exit 1;;
+          esac
+          mkdir -p "$(dirname "$DEST")"
+          curl -fsSL --max-time 300 -o "$DEST" "$SRC_URL"
+          ls -l "$DEST"
+          git config user.name "asset-bot"; git config user.email "asset-bot@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "素材取り込み: $DEST" || echo "変更なし"
+          git push
