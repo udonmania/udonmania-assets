@@ -4,13 +4,17 @@
     "kind": "reels",
     "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20261231/nenmatsu_reel_bgm.mp4",
     "caption_file": "posts/captions/20261231_reel.txt",
-    "memo": "大晦日リール（今年もおつかれさま乾杯）"
+    "memo": "大晦日リール（今年もおつかれさま乾杯）",
+    "done": "2026-12-31T19:51+09:00",
+    "media_id": "18421622920088469"
   },
   {
     "when": "2026-12-31T19:40:00+09:00",
     "kind": "stories",
     "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20261231/nenmatsu_reel_bgm.mp4",
-    "memo": "大晦日ストーリーズ（リールと同じ動画）"
+    "memo": "大晦日ストーリーズ（リールと同じ動画）",
+    "done": "2026-12-31T19:51+09:00",
+    "media_id": "18114201778964173"
   },
   {
     "when": "2027-01-01T12:00:00+09:00",
