@@ -1,5 +1,0 @@
-[
-  {"when": "2027-01-01T12:00:00+09:00", "kind": "image", "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/post_akuma_4x5.jpg", "caption_file": "posts/captions/20260101_akuma_post.txt", "memo": "小悪魔グラス 比較画像（どっち派？）"},
-  {"when": "2027-01-01T19:30:00+09:00", "kind": "reels", "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/reel_akuma_bgm.mp4", "caption_file": "posts/captions/20260101_akuma_reel.txt", "memo": "小悪魔グラス リール"},
-  {"when": "2027-01-01T19:40:00+09:00", "kind": "stories", "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/reel_akuma_bgm.mp4", "memo": "小悪魔グラス ストーリーズ（リールと同じ動画）"}
-]
