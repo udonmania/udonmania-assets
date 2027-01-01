@@ -1,0 +1,15 @@
+{
+  "slug": "shumakourin-glass",
+  "sample": false,
+  "name": "酒魔降臨 ロンググラス",
+  "brand": "休肝日なんて知らねーよストア",
+  "catch": "今宵、酒の悪魔が降臨する。",
+  "pr": {"is_pr": false, "sponsor": "", "note": ""},
+  "images": ["https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/designs/20261231/akuma_A_shumakourin_FINAL.png"],
+  "price": "¥3,300（税込）",
+  "body": "ジョッキを高く掲げる小悪魔ガールの影絵に、ポップな「酒魔降臨」ロゴ。ビールを注げば、黒いシルエットが浮かび上がります。晩酌のお供に、酒好きへのギフトに。",
+  "specs": [["サイズ", "ロンググラス（SUZURI標準）"], ["販売", "SUZURI"]],
+  "buy": [{"label": "SUZURIで買う", "url": "https://suzuri.jp/udonmania/22092414/long-sized-water-glass/l/clear"}],
+  "alcohol": true,
+  "updated": "2027-01-01"
+}
