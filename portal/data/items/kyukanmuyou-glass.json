@@ -1,0 +1,15 @@
+{
+  "slug": "kyukanmuyou-glass",
+  "sample": false,
+  "name": "休肝無用 ロンググラス",
+  "brand": "休肝日なんて知らねーよストア",
+  "catch": "休肝日？ 今夜も無用。",
+  "pr": {"is_pr": false, "sponsor": "", "note": ""},
+  "images": ["https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/designs/20261231/akuma_B_kyukanmuyou_FINAL.png"],
+  "price": "¥3,300（税込）",
+  "body": "目を閉じてジョッキを傾ける小悪魔ガールの影絵に、ポップな「休肝無用」ロゴ。まつげだけがピンクに光る、ちょっと色っぽい一杯に。",
+  "specs": [["サイズ", "ロンググラス（SUZURI標準）"], ["販売", "SUZURI"]],
+  "buy": [{"label": "SUZURIで買う", "url": "https://suzuri.jp/udonmania/22092415/long-sized-water-glass/l/clear"}],
+  "alcohol": true,
+  "updated": "2027-01-01"
+}

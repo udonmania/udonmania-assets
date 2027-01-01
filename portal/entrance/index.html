@@ -82,9 +82,9 @@ button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 #portal header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:18px 5vw;background:linear-gradient(180deg,rgba(7,7,15,.7),transparent)}
 .logo{font-weight:900;font-size:18px;letter-spacing:.16em}
 #portal nav{flex:1;display:flex;gap:26px;flex-wrap:wrap;font-weight:700;font-size:13px;letter-spacing:.12em}
-#portal nav span{cursor:pointer;position:relative}
-#portal nav span::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--pink);transform:scaleX(0);transition:transform .3s}
-#portal nav span:hover::after{transform:scaleX(1)}
+#portal nav a{cursor:pointer;position:relative;text-decoration:none;color:inherit}
+#portal nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--pink);transform:scaleX(0);transition:transform .3s}
+#portal nav a:hover::after{transform:scaleX(1)}
 .ghost{font-family:var(--jp);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--white);background:rgba(7,7,15,.3);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(6px)}
 .ghost:hover{border-color:var(--pink)}
 
@@ -114,11 +114,12 @@ button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .card small{font-family:var(--en);font-weight:500;font-size:11px;letter-spacing:.4em;color:var(--pink)}
 .card b{font-weight:900;font-size:24px;letter-spacing:.08em}
 .card span{font-size:13px;line-height:1.9;color:rgba(246,247,251,.82)}
+.foot .legal{display:flex;gap:18px;flex-wrap:wrap}.foot .legal a{color:inherit}
 .foot{max-width:1200px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);font-size:12px;color:rgba(246,247,251,.6);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.cards{grid-template-columns:1fr}.card{aspect-ratio:16/10}.hcopy{left:6vw;right:6vw}}
 </style>
 <div id="portal" aria-hidden="true">
-  <header><span class="logo">ヨリミチ</span><nav><span>お店をさがす</span><span>PR記事</span><span>グッズの市場</span><span>お店の方へ</span></nav><button class="ghost" id="replay" type="button">入り口をもう一度</button></header>
+  <header><span class="logo">ヨリミチ</span><nav><a href="shops/">お店をさがす</a><a href="goods/">グッズの市場</a><a href="for-shops/">お店の方へ</a><a href="for-creators/">インフルエンサーの方へ</a></nav><button class="ghost" id="replay" type="button">入り口をもう一度</button></header>
   <section class="phero" id="phero">
     <video class="bg" id="vh" src="assets/flow_alley_web.mp4" poster="assets/anime01.jpg" muted playsinline loop autoplay preload="auto"></video>
     <canvas class="fx" id="rain2" style="z-index:3"></canvas>
@@ -131,11 +132,11 @@ button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
     <div class="scroll">SCROLL<i></i></div>
   </section>
   <div class="cards">
-    <a class="card" href="#portal"><img src="assets/anime03.jpg" alt=""><div class="in"><small>01 / FIND A SHOP</small><b>お店をさがす</b><span>今夜の一軒に、出会う。<br>業態・エリア・雰囲気から。</span></div></a>
-    <a class="card" href="#portal"><img src="assets/anime02.jpg" alt=""><div class="in"><small>02 / PR MATCHING</small><b>呑んで、伝える。</b><span>お店と発信者をつなぐPRマッチング。<br>掲載・PRのご相談はこちら。</span></div></a>
-    <a class="card" href="#portal"><img src="assets/anime01.jpg" alt="" style="object-position:20% 50%"><div class="in"><small>03 / GOODS MARKET</small><b>グッズの市場</b><span>飲む時間を、少し粋に。<br>休肝日なんて知らねーよストアほか。</span></div></a>
+    <a class="card" href="shops/"><img src="assets/anime03.jpg" alt=""><div class="in"><small>01 / FIND A SHOP</small><b>お店をさがす</b><span>今夜の一軒に、出会う。<br>業態・エリア・雰囲気から。</span></div></a>
+    <a class="card" href="for-shops/"><img src="assets/anime02.jpg" alt=""><div class="in"><small>02 / PR MATCHING</small><b>呑んで、伝える。</b><span>お店と発信者をつなぐPRマッチング。<br>掲載・PRのご相談はこちら。</span></div></a>
+    <a class="card" href="goods/"><img src="assets/anime01.jpg" alt="" style="object-position:20% 50%"><div class="in"><small>03 / GOODS MARKET</small><b>グッズの市場</b><span>飲む時間を、少し粋に。<br>休肝日なんて知らねーよストアほか。</span></div></a>
   </div>
-  <div class="foot"><span>※20歳未満の飲酒は法律で禁止されています。お酒は適量で。</span><button class="ghost" id="reset" type="button">試作用：初回訪問の状態に戻す</button></div>
+  <div class="foot"><span>※20歳未満の飲酒は法律で禁止されています。お酒は適量で。<br>※「PR」「広告」の表示があるページは広告です。</span><nav class="legal"><a href="about/">運営者情報</a><a href="tokushoho/">特定商取引法に基づく表記</a><a href="privacy/">プライバシーポリシー</a><a href="ad-policy/">広告表記ポリシー</a><a href="contact/">お問い合わせ</a></nav></div>
 </div>
 
 <script>
@@ -216,7 +217,6 @@ button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
   $('skip').addEventListener('click', goPortal);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && intro.style.display !== 'none') goPortal(); });
   $('replay').addEventListener('click', play);
-  $('reset').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (e) {} play(); });
 
   // マウスで奥行き
   const hero = $('phero');
