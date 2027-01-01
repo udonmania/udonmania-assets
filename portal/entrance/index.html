@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>入り口演出 B案（アニメ調）</title>
+<meta name="claude:search" content="飲み屋街ポータルサイトの入り口演出B案。アニメ背景美術調の絵で、雨上がりのガード下、地下への階段、居酒屋の扉を映画の予告編のように見せる。雨や光の粒、字幕風のコピー、マウスで動く奥行き。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07070f;--sky:#0d1430;--white:#f6f7fb;--pink:#ff3d8b;--amber:#ffb36b;--line:rgba(246,247,251,.2);--jp:"Zen Kaku Gothic New",sans-serif;--en:"Montserrat",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--white);font-family:var(--jp);overflow:hidden}
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:10;background:var(--ink);overflow:hidden}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.sc.on{opacity:1}
+.sc img,.sc video{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transition:transform 4s cubic-bezier(.25,.6,.3,1)}
+.sc video{inset:0;width:100%;height:100%}
+
+#s2 img{transform-origin:48% 35%}
+#s2.on img{transform:scale(1.18)}
+#s3 video{transform-origin:50% 55%}
+#s3.push video{transform:scale(1.35);transition:transform 1.6s cubic-bezier(.7,0,.3,1)}
+.sc::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(7,7,15,.35),transparent 30%,transparent 60%,rgba(7,7,15,.75))}
+.sub{position:absolute;z-index:5;left:0;right:0;bottom:15vh;text-align:center;padding:0 6vw}
+.sub p{display:inline-block;font-weight:700;font-size:clamp(18px,2.3vw,28px);letter-spacing:.14em;line-height:1.9;text-shadow:0 0 12px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.8);opacity:0;transform:translateY(8px);transition:opacity .7s .5s,transform .7s .5s}
+.sub p em{font-style:normal;color:var(--amber)}
+.sc.on .sub p{opacity:1;transform:none}
+.title{position:absolute;z-index:5;left:6vw;top:11vh;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .6s .2s}
+.sc.on .title{opacity:1}
+.title small{font-family:var(--en);font-weight:500;font-size:12px;letter-spacing:.5em;color:var(--pink)}
+.title b{font-family:var(--en);font-weight:300;font-size:clamp(26px,3.6vw,46px);letter-spacing:.2em}
+.flash{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 70% 30%,rgba(255,220,180,.9),rgba(255,61,139,.35) 40%,transparent 70%);opacity:0}
+.flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
+.bloom{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at 50% 52%,#fff6e6 0,#ffc98a 25%,rgba(255,140,80,.6) 50%,transparent 75%);opacity:0;transition:opacity 1.2s ease-in}
+.bloom.on{opacity:1}
+.white{position:absolute;inset:0;z-index:11;background:#fff8ee;opacity:0;pointer-events:none;transition:opacity .6s}
+.white.on{opacity:1}
+.logo-in{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#2a1520;opacity:0;pointer-events:none;transition:opacity .5s}
+.logo-in.on{opacity:1}
+.logo-in b{font-weight:900;font-size:clamp(30px,4.5vw,56px);letter-spacing:.2em}
+.logo-in small{font-family:var(--en);font-size:12px;letter-spacing:.5em;color:var(--pink)}
+.skip{position:absolute;z-index:13;top:22px;right:24px;font-family:var(--en);font-weight:500;font-size:12px;letter-spacing:.3em;color:var(--white);background:rgba(7,7,15,.35);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;backdrop-filter:blur(6px)}
+.skip:hover{border-color:var(--pink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.dots{position:absolute;z-index:13;left:50%;bottom:6vh;transform:translateX(-50%);display:flex;gap:10px}
+.dots i{width:28px;height:2px;background:rgba(246,247,251,.25);overflow:hidden;position:relative}
+.dots i::after{content:"";position:absolute;inset:0;background:var(--white);transform:scaleX(0);transform-origin:left}
+.dots i.run::after{transition:transform var(--d,3.5s) linear;transform:scaleX(1)}
+.dots i.done::after{transform:scaleX(1)}
+</style>
+<div id="intro" aria-label="入り口演出">
+  <div class="sc" id="s1"><video id="v1" src="assets/flow_alley_web.mp4" poster="assets/anime01.jpg" muted playsinline preload="auto"></video><canvas class="fx" id="rain"></canvas>
+    <div class="title"><small>EPISODE 01</small><b>KAERIMICHI</b></div>
+    <div class="sub"><p>帰り道、路地の奥から<br><em>いい匂い</em>がした。</p></div></div>
+  <div class="sc" id="s2"><img src="assets/anime02.jpg" alt=""><canvas class="fx" id="dust"></canvas>
+    <div class="title"><small>EPISODE 02</small><b>UNDERGROUND</b></div>
+    <div class="sub"><p>階段を一段下りるたび、<br>今日が少しずつ<em>ほどけていく</em>。</p></div></div>
+  <div class="sc" id="s3"><video id="v3" src="assets/flow_door_web.mp4" poster="assets/anime03.jpg" muted playsinline preload="auto"></video>
+    <div class="title"><small>EPISODE 03</small><b>AKARI</b></div>
+    <div class="sub"><p>扉の向こうは、<br><em>休肝日を知らない夜</em>。</p></div></div>
+  <div class="flash" id="flash"></div>
+  <div class="bloom" id="bloom"></div>
+  <div class="white" id="white"></div>
+  <div class="logo-in" id="logoIn"><small>OPEN TONIGHT</small><b>［ポータル名］</b></div>
+  <button class="skip" id="skip" type="button">SKIP</button>
+  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+</div>
+
+<style>
+#portal{position:fixed;inset:0;overflow-y:auto;opacity:0;transition:opacity .8s}
+#portal.on{opacity:1}
+#portal header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:18px 5vw;background:linear-gradient(180deg,rgba(7,7,15,.7),transparent)}
+.logo{font-weight:900;font-size:18px;letter-spacing:.16em}
+#portal nav{flex:1;display:flex;gap:26px;flex-wrap:wrap;font-weight:700;font-size:13px;letter-spacing:.12em}
+#portal nav span{cursor:pointer;position:relative}
+#portal nav span::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--pink);transform:scaleX(0);transition:transform .3s}
+#portal nav span:hover::after{transform:scaleX(1)}
+.ghost{font-family:var(--jp);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--white);background:rgba(7,7,15,.3);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(6px)}
+.ghost:hover{border-color:var(--pink)}
+
+.phero{position:relative;height:100vh;min-height:560px;overflow:hidden;--mx:0;--my:0}
+.phero .bg{position:absolute;display:block;inset:-6%;width:112%;height:112%;object-fit:cover;transform:translate(calc(var(--mx)*-18px),calc(var(--my)*-12px)) scale(1.02);transition:transform .25s ease-out}
+.phero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(7,7,15,.78),rgba(7,7,15,.35) 55%,transparent),linear-gradient(180deg,transparent 70%,var(--ink))}
+.hcopy{position:absolute;z-index:4;left:7vw;top:50%;transform:translate(calc(var(--mx)*10px),calc(-50% + var(--my)*6px));max-width:640px;display:flex;flex-direction:column;gap:22px;transition:transform .25s ease-out}
+.hcopy small{font-family:var(--en);font-weight:500;font-size:12px;letter-spacing:.5em;color:var(--pink)}
+.hcopy h1{font-weight:900;font-size:clamp(34px,5.2vw,66px);line-height:1.35;letter-spacing:.06em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hcopy h1 em{font-style:normal;color:#fff;text-shadow:0 0 8px #fff,0 0 22px var(--pink),0 0 48px var(--pink)}
+.hcopy p{font-weight:700;font-size:clamp(14px,1.5vw,17px);line-height:2;letter-spacing:.1em;color:rgba(246,247,251,.9)}
+.hcopy .time{font-family:var(--en);font-weight:300;font-size:13px;letter-spacing:.12em;color:var(--amber)}
+.hcopy .time span{font-family:var(--jp);font-weight:700;letter-spacing:.1em;margin-left:10px;color:rgba(246,247,251,.8)}
+.scroll{position:absolute;z-index:4;left:50%;bottom:28px;transform:translateX(-50%);font-family:var(--en);font-size:11px;letter-spacing:.4em;color:rgba(246,247,251,.7);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll i{width:1px;height:40px;background:linear-gradient(var(--white),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1200px;margin:40px auto 70px;padding:0 5vw}
+.card{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;color:var(--white);text-decoration:none;isolation:isolate;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,7,15,.1) 30%,rgba(7,7,15,.92))}
+.card::after{content:"";position:absolute;inset:-40%;z-index:1;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-60%);transition:transform .9s ease}
+.card:hover{transform:translateY(-8px)}
+.card:hover img{transform:scale(1.08)}
+.card:hover::after{transform:translateX(60%)}
+.card .in{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px}
+.card small{font-family:var(--en);font-weight:500;font-size:11px;letter-spacing:.4em;color:var(--pink)}
+.card b{font-weight:900;font-size:24px;letter-spacing:.08em}
+.card span{font-size:13px;line-height:1.9;color:rgba(246,247,251,.82)}
+.foot{max-width:1200px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);font-size:12px;color:rgba(246,247,251,.6);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.card{aspect-ratio:16/10}.hcopy{left:6vw;right:6vw}}
+</style>
+<div id="portal" aria-hidden="true">
+  <header><span class="logo">［ポータル名］</span><nav><span>お店をさがす</span><span>PR記事</span><span>グッズの市場</span><span>お店の方へ</span></nav><button class="ghost" id="replay" type="button">入り口をもう一度</button></header>
+  <section class="phero" id="phero">
+    <video class="bg" id="vh" src="assets/flow_alley_web.mp4" poster="assets/anime01.jpg" muted playsinline loop autoplay preload="auto"></video>
+    <canvas class="fx" id="rain2" style="z-index:3"></canvas>
+    <div class="hcopy">
+      <small>THIS WAY, AFTER HOURS</small>
+      <h1>今夜は、どの<em>灯り</em>に<br>寄り道する？</h1>
+      <p>酒好きが集うお店と、<br>酒好きのためのグッズが集まる、宵の路地。</p>
+      <p class="time" id="clock"></p>
+    </div>
+    <div class="scroll">SCROLL<i></i></div>
+  </section>
+  <div class="cards">
+    <a class="card" href="#portal"><img src="assets/anime03.jpg" alt=""><div class="in"><small>01 / FIND A SHOP</small><b>お店をさがす</b><span>今夜の一軒に、出会う。<br>業態・エリア・雰囲気から。</span></div></a>
+    <a class="card" href="#portal"><img src="assets/anime02.jpg" alt=""><div class="in"><small>02 / PR MATCHING</small><b>呑んで、伝える。</b><span>お店と発信者をつなぐPRマッチング。<br>掲載・PRのご相談はこちら。</span></div></a>
+    <a class="card" href="#portal"><img src="assets/anime01.jpg" alt="" style="object-position:20% 50%"><div class="in"><small>03 / GOODS MARKET</small><b>グッズの市場</b><span>飲む時間を、少し粋に。<br>休肝日なんて知らねーよストアほか。</span></div></a>
+  </div>
+  <div class="foot"><span>※20歳未満の飲酒は法律で禁止されています。お酒は適量で。</span><button class="ghost" id="reset" type="button">試作用：初回訪問の状態に戻す</button></div>
+</div>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const intro = $('intro'), portal = $('portal');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KEY = 'yoimichi_b_intro_seen';
+  let timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const markSeen = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+
+  // 雨・光の粒
+  const particles = (cv, kind) => {
+    const ctx = cv.getContext('2d'); let W, H, ps = [];
+    const fit = () => { W = cv.width = cv.clientWidth * devicePixelRatio; H = cv.height = cv.clientHeight * devicePixelRatio; };
+    const make = () => kind === 'rain'
+      ? { x: Math.random() * W * 1.2, y: Math.random() * -H, l: (14 + Math.random() * 22) * devicePixelRatio, v: (14 + Math.random() * 10) * devicePixelRatio, a: .15 + Math.random() * .3 }
+      : { x: Math.random() * W, y: Math.random() * H, r: (0.6 + Math.random() * 1.8) * devicePixelRatio, v: (.15 + Math.random() * .35) * devicePixelRatio, a: Math.random(), p: Math.random() * 6 };
+    fit(); addEventListener('resize', fit);
+    ps = Array.from({ length: kind === 'rain' ? 160 : 70 }, make);
+    if (kind === 'rain') ps.forEach((p) => p.y = Math.random() * H);
+    const step = () => {
+      if (cv.offsetParent !== null || cv.closest('.sc.on') || cv.id === 'rain2') {
+        ctx.clearRect(0, 0, W, H);
+        ps.forEach((p, i) => {
+          if (kind === 'rain') {
+            ctx.strokeStyle = `rgba(200,215,255,${p.a})`; ctx.lineWidth = devicePixelRatio;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.l * .25, p.y + p.l); ctx.stroke();
+            p.y += p.v; p.x -= p.v * .25; if (p.y > H) ps[i] = Object.assign(make(), { y: -20 });
+          } else {
+            p.p += .02; const a = (Math.sin(p.p) * .5 + .5) * .8;
+            ctx.fillStyle = `rgba(255,210,150,${a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+            p.y -= p.v; p.x += Math.sin(p.p) * .3; if (p.y < 0) { p.y = H; p.x = Math.random() * W; }
+          }
+        });
+      }
+      requestAnimationFrame(step);
+    };
+    if (!reduce) step();
+  };
+  particles($('rain'), 'rain'); particles($('dust'), 'dust'); particles($('rain2'), 'rain');
+
+  const dots = [...document.querySelectorAll('#dots i')];
+  const resetFx = () => { ['bloom', 'white', 'logoIn'].forEach((id) => $(id).classList.remove('on')); $('s3').classList.remove('push'); dots.forEach((d) => d.className = ''); };
+  const showPortal = () => {
+    clear(); markSeen();
+    intro.style.display = 'none'; resetFx();
+    portal.setAttribute('aria-hidden', 'false'); portal.classList.add('on');
+  };
+  const goPortal = () => {
+    clear();
+    if (reduce) return showPortal();
+    $('white').classList.add('on'); $('logoIn').classList.add('on');
+    later(1400, showPortal);
+  };
+  const scene = (n, d) => {
+    document.querySelectorAll('.sc').forEach((s, i) => s.classList.toggle('on', i === n));
+    dots.forEach((x, i) => { x.className = i < n ? 'done' : ''; });
+    dots[n].style.setProperty('--d', d + 's'); void dots[n].offsetWidth; dots[n].className = 'run';
+    const v = document.querySelector('#s' + (n + 1) + ' video'); if (v && !reduce) { v.currentTime = 0; v.play().catch(() => {}); }
+    if (n > 0) { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+  };
+  const play = () => {
+    clear(); resetFx();
+    portal.classList.remove('on'); portal.setAttribute('aria-hidden', 'true');
+    intro.style.display = '';
+    if (reduce) { scene(2, 2); later(2500, showPortal); return; }
+    scene(0, 4);
+    later(4000, () => scene(1, 3.5));
+    later(7500, () => scene(2, 5.2));
+    later(11200, () => { $('s3').classList.add('push'); $('bloom').classList.add('on'); });
+    later(12700, goPortal);
+  };
+
+  $('skip').addEventListener('click', goPortal);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && intro.style.display !== 'none') goPortal(); });
+  $('replay').addEventListener('click', play);
+  $('reset').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (e) {} play(); });
+
+  // マウスで奥行き
+  const hero = $('phero');
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 2);
+    hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 2);
+  });
+
+  const line = (h) => h < 5 ? '終電のことは、いったん忘れて。' : h < 11 ? '朝から、ここを覗く人。' :
+    h < 16 ? '昼の一杯も、また良し。' : h < 19 ? 'そろそろ、灯りがともる頃。' : h < 23 ? '今夜は、まだ始まったばかり。' : '終電のことは、いったん忘れて。';
+  const tick = () => { const d = new Date(); $('clock').innerHTML = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}<span>${line(d.getHours())}</span>`; };
+  tick(); setInterval(tick, 30000);
+
+  if (seen()) showPortal(); else play();
+}
+</script>
+</body>
+</html>
