@@ -34,7 +34,7 @@ jobs:
           DEST: ${{ inputs.path }}
         run: |
           case "$SRC_URL" in
-            https://export-download.canva.com/*|https://*.canva.com/*) ;;
+            https://export-download.canva.com/*|https://*.canva.com/*|https://flow-content.google/*) ;;
             *) echo "許可していないURLです: Canvaの書き出しURLのみ受け付けます"; exit 1;;
           esac
           case "$DEST" in
