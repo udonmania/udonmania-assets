@@ -17,7 +17,9 @@ on:
 permissions:
   contents: write
 
-concurrency: fetch-asset
+concurrency:
+  group: fetch-asset
+  cancel-in-progress: false
 
 jobs:
   fetch:
