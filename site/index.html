@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>休肝日なんて知らねーよストア | SOBER IS OVERRATED</title>
+<meta name="description" content="ネオ大衆居酒屋 × やさぐれポップ。酒好きのためのグラス・アパレル・ステッカー。反省は明日やる。">
+<meta property="og:title" content="休肝日なんて知らねーよストア">
+<meta property="og:description" content="反省は明日やる。酒好きのためのグッズストア。">
+<meta property="og:image" content="assets/scene04.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#09090b; --pink:#ff1f7a; --orange:#ff6a2b; --white:#f8f8f5;
+  --glass:rgba(20,16,22,.55); --line:rgba(255,255,255,.12);
+  --jp:"Noto Sans JP",system-ui,sans-serif; --head:"Dela Gothic One","Noto Sans JP",sans-serif; --en:"Oswald","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font-family:var(--jp);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ===== 背景ステージ（固定・シーンごとにクロスフェード） ===== */
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink)}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;will-change:opacity}
+.layer.on{opacity:1}
+.layer .media{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform:scale(var(--zoom,1));transform-origin:50% 55%;will-change:transform}
+.layer .fallback{position:absolute;inset:0}
+.layer::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(9,9,11,.75) 100%),
+  linear-gradient(180deg,rgba(9,9,11,.55),rgba(9,9,11,.15) 35%,rgba(9,9,11,.6))}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* 動画・画像が無いときのフォールバック（グラデーション） */
+.fb1{background:radial-gradient(circle at 20% 30%,rgba(255,31,122,.45),transparent 30%),radial-gradient(circle at 80% 35%,rgba(255,106,43,.45),transparent 28%),linear-gradient(180deg,#140a12,#09090b 70%)}
+.fb2{background:radial-gradient(circle at 50% 85%,rgba(255,31,122,.5),transparent 35%),linear-gradient(180deg,#09090b,#1a0b14)}
+.fb3{background:radial-gradient(circle at 50% 50%,rgba(255,106,43,.55),transparent 30%),linear-gradient(180deg,#0f0906,#09090b)}
+.fb4{background:radial-gradient(circle at 30% 40%,rgba(255,31,122,.45),transparent 30%),radial-gradient(circle at 70% 60%,rgba(255,106,43,.4),transparent 30%),#0c0709}
+.fb5{background:radial-gradient(circle at 75% 30%,rgba(255,31,122,.35),transparent 30%),linear-gradient(180deg,#0b0809,#09090b)}
+
+/* ===== 扉（Scene03） ===== */
+.door{position:fixed;inset:0;z-index:2;pointer-events:none;display:flex;opacity:0;transition:opacity .4s}
+.door.show{opacity:1}
+.door i{flex:1;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 3px,transparent 3px 46px),
+  linear-gradient(180deg,#2a170e,#140a06);box-shadow:inset 0 0 80px rgba(0,0,0,.8);
+  transform:translateX(calc(var(--open,0) * -100%));will-change:transform}
+.door i:last-child{transform:translateX(calc(var(--open,0) * 100%))}
+.door i::after{content:"";position:absolute}
+.door .gap{position:absolute;left:50%;top:0;bottom:0;width:6px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--orange),transparent);filter:blur(4px);opacity:calc(1 - var(--open,0))}
+
+/* ===== ヘッダー ===== */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(1120px,calc(100% - 24px));
+  display:flex;align-items:center;gap:14px;padding:10px 14px 10px 20px;border-radius:999px;
+  background:var(--glass);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line)}
+.logo{font-family:var(--head);font-size:15px;letter-spacing:.02em;white-space:nowrap;text-decoration:none}
+.logo small{display:block;font-family:var(--en);font-size:10px;letter-spacing:.25em;color:var(--pink)}
+.sp{flex:1}
+.motion{font-family:var(--en);font-size:11px;letter-spacing:.15em;background:none;border:1px solid var(--line);color:var(--white);border-radius:999px;padding:7px 12px;cursor:pointer}
+.motion b{color:var(--pink)}
+.enter{font-family:var(--jp);font-weight:900;font-size:13px;color:var(--ink);background:var(--pink);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 0 18px rgba(255,31,122,.55);text-decoration:none;white-space:nowrap}
+.enter:hover{filter:brightness(1.1)}
+
+/* ===== チャプター表示 ===== */
+.chapter{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--en)}
+.chapter .num{font-size:13px;letter-spacing:.1em}
+.chapter .num b{color:var(--pink);font-size:20px}
+.chapter .dots{display:flex;flex-direction:column;gap:8px}
+.chapter .dots a{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);display:block}
+.chapter .dots a.on{background:var(--pink);box-shadow:0 0 8px var(--pink);height:22px;border-radius:3px}
+
+/* ===== シーン ===== */
+main{position:relative;z-index:5}
+.scene{position:relative;height:220vh}
+.scene .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 6vw;text-align:center}
+.copy{max-width:900px;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.scene.active .copy{opacity:1;transform:none}
+.kicker{font-family:var(--en);letter-spacing:.35em;font-size:12px;color:var(--pink);margin-bottom:18px}
+.big{font-family:var(--head);font-size:clamp(28px,5.2vw,64px);line-height:1.35;text-shadow:0 0 24px rgba(0,0,0,.8)}
+.big em{font-style:normal;color:var(--pink);text-shadow:0 0 18px rgba(255,31,122,.7)}
+.sub{margin-top:18px;font-size:clamp(14px,1.6vw,17px);color:rgba(248,248,245,.85)}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--en);font-size:11px;letter-spacing:.4em;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.85}
+.scroll-hint::after{content:"";width:1px;height:46px;background:linear-gradient(var(--pink),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.brand{font-family:var(--head);font-size:clamp(34px,7.5vw,104px);line-height:1.15;color:var(--white);text-shadow:0 0 10px #fff,0 0 30px var(--pink),0 0 60px var(--pink)}
+.brand span{display:block;font-size:.42em;letter-spacing:.3em;margin-top:.3em}
+.tag{font-family:var(--en);font-size:clamp(16px,2.4vw,26px);letter-spacing:.4em;color:var(--orange);margin-top:22px;text-shadow:0 0 14px rgba(255,106,43,.7)}
+.core{margin-top:26px;font-family:var(--head);font-size:clamp(18px,2.6vw,30px)}
+
+/* ===== お品書き（Scene05） ===== */
+#s5{height:auto;min-height:100vh}
+#s5 .pin{position:relative;height:auto;min-height:100vh;flex-direction:column;padding:120px 6vw 80px}
+.menu-title{font-family:var(--head);font-size:clamp(30px,5vw,56px)}
+.menu-title small{display:block;font-family:var(--en);font-size:13px;letter-spacing:.4em;color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(1080px,100%);margin:38px auto 0}
+.card{position:relative;text-align:left;padding:24px 22px 20px;border-radius:18px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .25s,border-color .25s,box-shadow .25s;min-height:230px}
+.card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 10px 40px rgba(255,31,122,.25)}
+.card .cat{font-family:var(--en);letter-spacing:.3em;font-size:12px;color:var(--orange)}
+.card h3{font-family:var(--head);font-size:24px;line-height:1.3}
+.card p{font-size:13.5px;color:rgba(248,248,245,.8);flex:1}
+.card .price{font-family:var(--en);font-size:15px}
+.card .shop{font-size:11px;letter-spacing:.1em;opacity:.7}
+.card .tag-new{position:absolute;top:14px;right:14px;font-family:var(--en);font-size:10px;letter-spacing:.2em;background:var(--pink);color:var(--ink);padding:3px 8px;border-radius:999px}
+.cta{margin-top:44px;display:inline-flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--head);font-size:clamp(20px,3vw,30px);color:var(--ink);background:var(--pink);border:0;border-radius:999px;padding:18px 44px;cursor:pointer;text-decoration:none;box-shadow:0 0 30px rgba(255,31,122,.6)}
+.cta small{font-family:var(--jp);font-weight:700;font-size:12px;letter-spacing:.1em}
+.shops{margin-top:18px;font-size:12px;opacity:.75}
+
+/* ===== カーテン（遷移演出 0.6秒） ===== */
+.curtain{position:fixed;inset:-10%;z-index:50;pointer-events:none;background:linear-gradient(115deg,var(--pink) 0 50%,var(--ink) 50% 100%);transform:translateX(-120%) skewX(-12deg)}
+.curtain.go{animation:wipe .6s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipe{0%{transform:translateX(-120%) skewX(-12deg)}55%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(120%) skewX(-12deg)}}
+
+footer{position:relative;z-index:5;text-align:center;padding:40px 20px 50px;font-size:12px;color:rgba(248,248,245,.7);background:linear-gradient(transparent,var(--ink) 40%)}
+footer a{color:var(--pink)}
+
+@media (max-width:760px){
+  header{top:10px;padding:8px 8px 8px 14px;gap:8px}
+  .logo{font-size:12px} .motion{display:none}
+  .chapter{right:8px}
+  .cards{grid-template-columns:1fr}
+  .scene{height:180vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .layer{transition:none} .copy{transition:none;opacity:1;transform:none}
+  .scroll-hint::after{animation:none}
+}
+body.nomotion .layer .media{transform:none!important}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+  ■ 差し替えポイント（ここだけ編集すれば完成します）
+  - SCENES[].image … 各シーンの背景画像（なくてもグラデーションで動きます）
+  - SCENES[].video / videoMobile … MP4を置いてパスを書くだけで動画背景に切り替わります
+  - PRODUCTS … お品書きカード。url を BASE などに変えればそのまま導線が切り替わります
+============================================================= -->
+<script>
+const STORE = { name:"休肝日なんて知らねーよストア", main:"https://suzuri.jp/udonmania", mainLabel:"SUZURIストア" };
+const SCENES = [
+  { image:"assets/scene01.jpg", video:"", videoMobile:"", fb:"fb1" },
+  { image:"assets/scene02.jpg", video:"", videoMobile:"", fb:"fb2" },
+  { image:"assets/scene03.jpg", video:"", videoMobile:"", fb:"fb3" },
+  { image:"assets/scene04.jpg", video:"", videoMobile:"", fb:"fb4" },
+  { image:"assets/scene05.jpg", video:"", videoMobile:"", fb:"fb5" },
+];
+const PRODUCTS = [
+  { cat:"GLASSWARE", title:"グラス", desc:"やさぐれガールと小悪魔たちのロンググラス。注いだ瞬間、夜がちょっと派手になる。", price:"¥3,300〜", shop:"SUZURI", url:"https://suzuri.jp/udonmania", isNew:true },
+  { cat:"APPAREL",   title:"アパレル", desc:"飲みに行く日の勝負服。Tシャツ・パーカーなど。", price:"COMING SOON", shop:"SUZURI", url:"https://suzuri.jp/udonmania" },
+  { cat:"STICKER",   title:"ステッカー", desc:"スマホにも、マイジョッキにも。貼って主張する休肝日拒否。", price:"COMING SOON", shop:"SUZURI", url:"https://suzuri.jp/udonmania" },
+];
+</script>
+
+<div class="stage" id="stage"></div>
+<div class="grain"></div>
+<div class="door" id="door"><i></i><span class="gap"></span><i></i></div>
+
+<header>
+  <a class="logo" href="#s1">休肝日なんて知らねーよストア<small>SOBER IS OVERRATED</small></a>
+  <span class="sp"></span>
+  <button class="motion" id="motionBtn" aria-pressed="true">LIVE MOTION <b>ON</b></button>
+  <a class="enter js-enter" href="https://suzuri.jp/udonmania" target="_blank" rel="noopener">入店する</a>
+</header>
+
+<nav class="chapter" aria-label="チャプター">
+  <div class="num"><b id="chNum">01</b> / 05</div>
+  <div class="dots" id="dots"></div>
+</nav>
+
+<main>
+  <section class="scene" id="s1" data-i="0">
+    <div class="pin"><div class="copy">
+      <p class="kicker">SCENE 01 — 帰り道</p>
+      <p class="big">帰り道。<br>……また、<em>この匂い</em>に引っかかった。</p>
+    </div>
+    <div class="scroll-hint">SCROLL TO WALK</div></div>
+  </section>
+
+  <section class="scene" id="s2" data-i="1">
+    <div class="pin"><div class="copy">
+      <p class="kicker">SCENE 02 — 地下へ</p>
+      <p class="big">ここから先は、<br><em>休む気のない大人</em>だけ。</p>
+    </div></div>
+  </section>
+
+  <section class="scene" id="s3" data-i="2">
+    <div class="pin"><div class="copy">
+      <p class="kicker">SCENE 03 — 扉</p>
+      <p class="big">ただいま。<br>今日も<em>『それ』</em>を。</p>
+    </div></div>
+  </section>
+
+  <section class="scene" id="s4" data-i="3">
+    <div class="pin"><div class="copy">
+      <p class="brand">休肝日なんて<br>知らねーよ<span>ストア</span></p>
+      <p class="tag">SOBER IS OVERRATED</p>
+      <p class="core">反省は明日やる。</p>
+    </div></div>
+  </section>
+
+  <section class="scene" id="s5" data-i="4">
+    <div class="pin"><div class="copy">
+      <h2 class="menu-title"><small>MENU — お品書き</small>本日のおすすめ</h2>
+      <div class="cards" id="cards"></div>
+      <a class="cta js-enter" href="https://suzuri.jp/udonmania" target="_blank" rel="noopener">入店する<small>SUZURIストアへ</small></a>
+      <p class="shops">※ 商品はSUZURIの公式ショップで販売しています（新しいタブで開きます）</p>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <p>※20歳未満の飲酒は法律で禁止されています。お酒は適量を楽しみましょう。</p>
+  <p>公式ショップ：<a href="https://suzuri.jp/udonmania" target="_blank" rel="noopener">https://suzuri.jp/udonmania</a> ／ Instagram：<a href="https://www.instagram.com/kyukanbi_shiranai/" target="_blank" rel="noopener">@kyukanbi_shiranai</a></p>
+  <p style="margin-top:8px">© 休肝日なんて知らねーよストア</p>
+</footer>
+
+<div class="curtain" id="curtain"></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 760px)').matches;
+  let motion = !reduce;
+  try { const s = localStorage.getItem('motion'); if (s !== null) motion = s === '1' && !reduce; } catch(e){}
+
+  // ---- 背景レイヤー生成 ----
+  const stage = document.getElementById('stage');
+  const layers = SCENES.map((sc, i) => {
+    const d = document.createElement('div'); d.className = 'layer' + (i === 0 ? ' on' : '');
+    d.innerHTML = `<div class="fallback ${sc.fb}"></div>`;
+    if (sc.image) {
+      const img = new Image(); img.className = 'media'; img.alt = ''; img.decoding = 'async';
+      if (i > 0) img.loading = 'lazy';
+      img.onerror = () => img.remove(); img.src = sc.image; d.appendChild(img);
+    }
+    stage.appendChild(d); return d;
+  });
+  // 動画は近づいたシーンだけ読み込む（遅延読み込み・モバイルは720p版）
+  const loadVideo = (i) => {
+    const sc = SCENES[i], src = (mobile && sc.videoMobile) || sc.video;
+    if (!src || !motion || layers[i].querySelector('video')) return;
+    const v = document.createElement('video');
+    Object.assign(v, { muted:true, loop:true, playsInline:true, autoplay:true, preload:'metadata' });
+    v.className = 'media'; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    if (sc.image) v.poster = sc.image;
+    v.src = src; v.onerror = () => v.remove();
+    v.addEventListener('canplay', () => { layers[i].querySelector('img.media')?.remove(); }, { once:true });
+    layers[i].appendChild(v);
+  };
+
+  // ---- お品書きカード ----
+  document.getElementById('cards').innerHTML = PRODUCTS.map(p => `
+    <a class="card" href="${p.url}" target="_blank" rel="noopener" data-shop="${p.shop}">
+      ${p.isNew ? '<span class="tag-new">NEW</span>' : ''}
+      <span class="cat">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p>
+      <span class="price">${p.price}</span><span class="shop">${p.shop}で見る →</span>
+    </a>`).join('');
+
+  // ---- チャプター ----
+  const scenes = [...document.querySelectorAll('.scene')];
+  const dots = document.getElementById('dots');
+  dots.innerHTML = scenes.map(s => `<a href="#${s.id}" aria-label="${s.id}"></a>`).join('');
+  const dotEls = [...dots.children], chNum = document.getElementById('chNum');
+  const door = document.getElementById('door');
+  let cur = -1;
+  const setScene = (i) => {
+    if (i === cur) return; cur = i;
+    layers.forEach((l, k) => l.classList.toggle('on', k === i));
+    scenes.forEach((s, k) => s.classList.toggle('active', k === i));
+    dotEls.forEach((d, k) => d.classList.toggle('on', k === i));
+    chNum.textContent = String(i + 1).padStart(2, '0');
+    loadVideo(i); if (i + 1 < SCENES.length) loadVideo(i + 1);
+  };
+
+  // ---- スクロール連動（歩く＝ズームイン、Scene03で扉が開く） ----
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const vh = innerHeight; let active = 0;
+    scenes.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top <= vh * 0.5) active = k; });
+    setScene(active);
+    const s = scenes[active], r = s.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    if (motion) layers[active].style.setProperty('--zoom', (1 + p * 0.12).toFixed(4));
+    // 扉：Scene03 の後半で左右に開く
+    if (active === 2) { door.classList.add('show'); door.style.setProperty('--open', Math.min(1, Math.max(0, (p - 0.35) / 0.55)).toFixed(3)); }
+    else door.classList.remove('show');
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
+  addEventListener('resize', onScroll); onScroll();
+
+  // ---- LIVE MOTION ON/OFF ----
+  const btn = document.getElementById('motionBtn');
+  const applyMotion = () => {
+    document.body.classList.toggle('nomotion', !motion);
+    btn.innerHTML = `LIVE MOTION <b>${motion ? 'ON' : 'OFF'}</b>`; btn.setAttribute('aria-pressed', motion);
+    document.querySelectorAll('.layer video').forEach(v => motion ? v.play().catch(()=>{}) : v.pause());
+    if (motion && cur >= 0) loadVideo(cur);
+  };
+  btn.addEventListener('click', () => { motion = !motion; try{localStorage.setItem('motion', motion ? '1':'0')}catch(e){} applyMotion(); });
+  applyMotion();
+
+  // ---- 入店（斜めカーテン0.6秒→新規タブでSUZURI） ----
+  // ポップアップブロック対策：タブはクリックと同時に開き、元のページでカーテンを再生する
+  const curtain = document.getElementById('curtain');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.js-enter, .card'); if (!a) return;
+    if (reduce) return;
+    curtain.classList.remove('go'); void curtain.offsetWidth; curtain.classList.add('go');
+  });
+})();
+</script>
+</body>
+</html>

@@ -36,8 +36,8 @@ jobs:
             *) echo "許可していないURLです: Canvaの書き出しURLのみ受け付けます"; exit 1;;
           esac
           case "$DEST" in
-            sns/*|designs/*|reels/*) ;;
-            *) echo "保存先は sns/ designs/ reels/ 配下のみです"; exit 1;;
+            sns/*|designs/*|reels/*|site/assets/*) ;;
+            *) echo "保存先は sns/ designs/ reels/ site/assets/ 配下のみです"; exit 1;;
           esac
           mkdir -p "$(dirname "$DEST")"
           curl -fsSL --max-time 300 -o "$DEST" "$SRC_URL"
