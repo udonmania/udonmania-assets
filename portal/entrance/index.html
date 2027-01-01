@@ -188,6 +188,7 @@ button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
     clear(); markSeen();
     intro.style.display = 'none'; resetFx();
     portal.setAttribute('aria-hidden', 'false'); portal.classList.add('on');
+    playHero();
   };
   const goPortal = () => {
     clear();
@@ -230,6 +231,15 @@ button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
     h < 16 ? '昼の一杯も、また良し。' : h < 19 ? 'そろそろ、灯りがともる頃。' : h < 23 ? '今夜は、まだ始まったばかり。' : '終電のことは、いったん忘れて。';
   const tick = () => { const d = new Date(); $('clock').innerHTML = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}<span>${line(d.getHours())}</span>`; };
   tick(); setInterval(tick, 30000);
+
+
+  // 背景動画（通行人が行き交う路地）を確実に再生する：自動再生が止められても、画面の表示時・最初の操作時に再生し直す
+  const vh = $('vh');
+  const playHero = () => { if (!reduce && vh && vh.paused) { vh.muted = true; vh.play().catch(() => {}); } };
+  addEventListener('pointerdown', playHero, { passive: true });
+  addEventListener('keydown', playHero);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) playHero(); });
+  vh && vh.addEventListener('loadeddata', playHero);
 
   if (seen()) showPortal(); else play();
 }
