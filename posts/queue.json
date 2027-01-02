@@ -1,69 +1,82 @@
 [
-  {
-    "when": "2026-12-31T19:30:00+09:00",
-    "kind": "reels",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20261231/nenmatsu_reel_bgm.mp4",
-    "caption_file": "posts/captions/20261231_reel.txt",
-    "memo": "大晦日リール（今年もおつかれさま乾杯）",
-    "done": "2026-12-31T19:51+09:00",
-    "media_id": "18421622920088469"
-  },
-  {
-    "when": "2026-12-31T19:40:00+09:00",
-    "kind": "stories",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20261231/nenmatsu_reel_bgm.mp4",
-    "memo": "大晦日ストーリーズ（リールと同じ動画）",
-    "done": "2026-12-31T19:51+09:00",
-    "media_id": "18114201778964173"
-  },
-  {
-    "when": "2027-01-01T12:00:00+09:00",
-    "kind": "image",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/post_akuma_4x5.jpg",
-    "caption_file": "posts/captions/20260101_akuma_post.txt",
-    "memo": "小悪魔グラス 比較画像（どっち派？）",
-    "done": "2027-01-01T12:57+09:00",
-    "media_id": "18147083236722590"
-  },
-  {
-    "when": "2027-01-01T19:30:00+09:00",
-    "kind": "reels",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/reel_akuma_bgm.mp4",
-    "caption_file": "posts/captions/20260101_akuma_reel.txt",
-    "memo": "小悪魔グラス リール",
-    "done": "2027-01-01T19:50+09:00",
-    "media_id": "17975891289208176"
-  },
-  {
-    "when": "2027-01-01T19:40:00+09:00",
-    "kind": "stories",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/reel_akuma_bgm.mp4",
-    "memo": "小悪魔グラス ストーリーズ（リールと同じ動画）",
-    "done": "2027-01-01T19:50+09:00",
-    "media_id": "18145895698527505"
-  },
-  {
-    "when": "2027-01-02T19:30:00+09:00",
-    "kind": "reels",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260102/reel_akuma_anime.mp4",
-    "caption_file": "posts/captions/20260102_akuma_anime_reel.txt",
-    "memo": "小悪魔グラス アニメ リール",
-    "done": "2027-01-02T19:39+09:00",
-    "media_id": "17949223812392865"
-  },
-  {
-    "when": "2027-01-02T19:40:00+09:00",
-    "kind": "stories",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260102/reel_akuma_anime.mp4",
-    "memo": "小悪魔グラス アニメ ストーリーズ（リールと同じ動画）",
-    "done": "2027-01-02T20:36+09:00",
-    "media_id": "17993296901882403"
-  },
-  {
-    "when": "2027-01-03T12:00:00+09:00",
-    "kind": "image",
-    "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260102/post_yorimichi_open.jpg",
-    "caption_file": "posts/captions/20260103_yorimichi_open.txt",
-    "memo": "ヨリミチ オープン告知"
-  }
+ {
+  "when": "2026-12-31T19:30:00+09:00",
+  "kind": "reels",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20261231/nenmatsu_reel_bgm.mp4",
+  "caption_file": "posts/captions/20261231_reel.txt",
+  "memo": "大晦日リール（今年もおつかれさま乾杯）",
+  "done": "2026-12-31T19:51+09:00",
+  "media_id": "18421622920088469"
+ },
+ {
+  "when": "2026-12-31T19:40:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20261231/nenmatsu_reel_bgm.mp4",
+  "memo": "大晦日ストーリーズ（リールと同じ動画）",
+  "done": "2026-12-31T19:51+09:00",
+  "media_id": "18114201778964173"
+ },
+ {
+  "when": "2027-01-01T12:00:00+09:00",
+  "kind": "image",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/post_akuma_4x5.jpg",
+  "caption_file": "posts/captions/20260101_akuma_post.txt",
+  "memo": "小悪魔グラス 比較画像（どっち派？）",
+  "done": "2027-01-01T12:57+09:00",
+  "media_id": "18147083236722590"
+ },
+ {
+  "when": "2027-01-01T19:30:00+09:00",
+  "kind": "reels",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/reel_akuma_bgm.mp4",
+  "caption_file": "posts/captions/20260101_akuma_reel.txt",
+  "memo": "小悪魔グラス リール",
+  "done": "2027-01-01T19:50+09:00",
+  "media_id": "17975891289208176"
+ },
+ {
+  "when": "2027-01-01T19:40:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260101/reel_akuma_bgm.mp4",
+  "memo": "小悪魔グラス ストーリーズ（リールと同じ動画）",
+  "done": "2027-01-01T19:50+09:00",
+  "media_id": "18145895698527505"
+ },
+ {
+  "when": "2027-01-02T19:30:00+09:00",
+  "kind": "reels",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260102/reel_akuma_anime.mp4",
+  "caption_file": "posts/captions/20260102_akuma_anime_reel.txt",
+  "memo": "小悪魔グラス アニメ リール",
+  "done": "2027-01-02T19:39+09:00",
+  "media_id": "17949223812392865"
+ },
+ {
+  "when": "2027-01-02T19:40:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260102/reel_akuma_anime.mp4",
+  "memo": "小悪魔グラス アニメ ストーリーズ（リールと同じ動画）",
+  "done": "2027-01-02T20:36+09:00",
+  "media_id": "17993296901882403"
+ },
+ {
+  "when": "2027-01-03T12:00:00+09:00",
+  "kind": "image",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260102/post_yorimichi_open.jpg",
+  "caption_file": "posts/captions/20260103_yorimichi_open.txt",
+  "memo": "ヨリミチ オープン告知"
+ },
+ {
+  "when": "2027-01-03T19:30:00+09:00",
+  "kind": "reels",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260103/reel_yorimichi_open.mp4",
+  "caption_file": "posts/captions/20260103_yorimichi_reel.txt",
+  "memo": "ヨリミチ告知 リール"
+ },
+ {
+  "when": "2027-01-03T19:40:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260103/reel_yorimichi_open.mp4",
+  "memo": "ヨリミチ告知 ストーリーズ（リールと同じ動画）"
+ }
 ]
