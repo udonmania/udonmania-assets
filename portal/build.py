@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 SITE = "ヨリミチ"
+SITE_URL = "https://yorimichi-sakaba.com"
 UPDATED = "2027-01-01"
 E = lambda s: html.escape(str(s or ""))
 
@@ -134,7 +135,7 @@ def page(path, title, body, *, desc="", hero=None, is_pr=False, alcohol=True, cu
     notes.append("※「PR」「広告」の表示があるページ・記事は、掲載店などからの依頼により作成した広告です。")
     doc = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)}｜{SITE}</title><meta name="description" content="{E(desc)}">
+<title>{E(title)}｜{SITE}</title><meta name="description" content="{E(desc) or "酒好きが集うお店と、酒好きのためのグッズが集まる、宵の路地。"}"><link rel="canonical" href="{SITE_URL}/{path if path.endswith("/") else path}"><meta property="og:title" content="{E(title)}｜{SITE}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{path}"><meta property="og:image" content="{SITE_URL}/assets/anime01.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}site.css"></head><body>
@@ -337,7 +338,10 @@ def main():
     shops_pages(load("shops"))
     goods_pages(load("items"))
     static_pages()
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")  # 公開判断まで検索エンジンに載せない
+    paths = [""] + sorted(str(p.parent.relative_to(DIST)) + "/" for p in DIST.rglob("index.html") if p.parent != DIST)
+    urls = "".join(f"<url><loc>{SITE_URL}/{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in paths)
+    (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     n = len(list(DIST.rglob("index.html")))
     print(f"built {n} pages -> {DIST}")
 

@@ -11,7 +11,7 @@
 - ビルドコマンド: `python3 build.py`
 - 出力ディレクトリ: `dist`
 - 環境変数: `FORM_WEBHOOK_URL`（フォームの通知先。管理画面でのみ設定）
-- `dist/robots.txt` は公開判断まで検索エンジン除外にしてある
+- 独自ドメイン: yorimichi-sakaba.com（検索エンジン公開済み・sitemap.xml あり）
 
 ## 公開前に埋める箇所（［ ］で表示）
 - 問い合わせ用メールアドレス
