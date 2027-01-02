@@ -97,7 +97,7 @@ fieldset.radios legend{font-weight:700;font-size:14px;width:100%;margin-bottom:6
 .ft{border-top:1px solid var(--line);padding:36px 5vw 44px;display:grid;gap:14px;font-size:12px;color:var(--mute)}
 .ft nav{display:flex;gap:20px;flex-wrap:wrap}
 .ft .logo{font-weight:900;font-size:16px;letter-spacing:.16em;color:var(--white)}
-@media(max-width:760px){.shop-hero,.item{grid-template-columns:1fr}th{width:38%}}
+@media(max-width:760px){.shop-hero,.item{grid-template-columns:1fr}th{width:38%}.hd{gap:10px;padding:12px 4vw}.hd nav{flex:0 0 100%;order:2;flex-wrap:nowrap;overflow-x:auto;gap:18px;font-size:12px;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hd nav::-webkit-scrollbar{display:none}h2{flex-direction:column;gap:4px}}
 """
 
 FORM_JS = """
