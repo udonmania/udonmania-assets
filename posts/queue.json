@@ -78,5 +78,29 @@
   "kind": "stories",
   "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/20260103/reel_yorimichi_open.mp4",
   "memo": "ヨリミチ告知 ストーリーズ（リールと同じ動画）"
+ },
+ {
+  "when": "2027-01-03T21:00:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/pr_open/story_sitetour.mp4",
+  "memo": "公開記念① サイトの見どころ（動画）"
+ },
+ {
+  "when": "2027-01-04T12:00:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/pr_open/story_shops.jpg",
+  "memo": "公開記念② 掲載店募集"
+ },
+ {
+  "when": "2027-01-04T19:30:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/pr_open/story_creators.jpg",
+  "memo": "公開記念③ 発信者募集"
+ },
+ {
+  "when": "2027-01-05T20:00:00+09:00",
+  "kind": "stories",
+  "url": "https://raw.githubusercontent.com/udonmania/udonmania-assets/designs-20261227/sns/pr_open/story_time.jpg",
+  "memo": "公開記念④ もう寄り道した？"
  }
 ]
