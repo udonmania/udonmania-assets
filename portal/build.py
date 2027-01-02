@@ -82,6 +82,8 @@ textarea{min-height:140px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--mute)}
 .check input{margin-top:6px}
 .hp{position:absolute;left:-9999px}
+fieldset.radios{border:none;display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center}
+fieldset.radios legend{font-weight:700;font-size:14px;width:100%;margin-bottom:6px}
 .formmsg{font-weight:700}
 .shop-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
 .ph{aspect-ratio:16/10;border-radius:14px;background:linear-gradient(135deg,#1a1c2e,#2a1626);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;overflow:hidden}
@@ -156,6 +158,10 @@ def form(kind, fields, submit):
             ctl = f'<textarea name="{name}"{r}></textarea>'
         elif isinstance(typ, list):
             ctl = f'<select name="{name}"{r}><option value="">選んでください</option>' + "".join(f"<option>{E(o)}</option>" for o in typ) + "</select>"
+        elif isinstance(typ, tuple) and typ[0] == "radio":
+            opts = "".join(f'<label class="check"><input type="radio" name="{name}" value="{E(o)}"{r}> {E(o)}</label>' for o in typ[1])
+            rows.append(f'<fieldset class="radios"><legend>{label}{mark}</legend>{opts}</fieldset>')
+            continue
         elif typ == "check":
             rows.append(f'<label class="check"><input type="checkbox" name="{name}" value="yes"{r}> {label}</label>')
             continue
@@ -245,18 +251,18 @@ def static_pages():
 </div>
 <h2><small>PLANS</small>プラン</h2>
 <div class="grid">
-<div class="card feature"><span class="en">STANDARD</span><b>掲載＋PR</b><span class="price">9,800円<small> ／月（税区分は確定後に記載）</small></span><ul class="dots"><li>お店の専用ページ（写真・メニュー・地図・予約導線）</li><li>ヨリミチ公式SNSでの紹介</li><li>掲載内容の更新</li></ul></div>
+<div class="card feature"><span class="en">STANDARD</span><b>掲載＋PR</b><span class="price">9,800円<small> ／月（税込）</small></span><ul class="dots"><li>お店の専用ページ（写真・メニュー・地図・予約導線）</li><li>SNSでの紹介</li><li>掲載内容の更新</li></ul></div>
 <div class="card"><span class="en">OPTION</span><b>インフルエンサーPR</b><span class="price">個別見積</span><ul class="dots"><li>お店に合う発信者の選定・依頼</li><li>実食レポの記事化・動画化</li><li>PR表記のルールに沿った投稿管理</li></ul></div>
 <div class="card"><span class="en">PREMIUM</span><b>SNS運用代行</b><span class="price">個別見積</span><ul class="dots"><li>投稿の企画・撮影ディレクション</li><li>リール・ストーリーズ制作</li><li>月次レポート</li></ul></div>
 </div>
 <h2><small>FLOW</small>掲載までの流れ</h2>
-<ol class="steps"><li>下のフォームからお申し込み</li><li>オンラインでヒアリング（約30分）</li><li>お店ページの制作・ご確認</li><li>掲載スタート</li></ol>
+<ol class="steps"><li>下のフォームからお申し込み</li><li>対面またはオンラインでヒアリング（約30分）</li><li>お店ページの制作・ご確認</li><li>掲載スタート</li></ol>
 <h2><small>PR RULES</small>PR表記について</h2>
 <p>掲載ページやインフルエンサーの投稿など、ヨリミチを通じたPRには、すべて「PR」「広告」と分かる表示を入れます。詳しくは<a href="../ad-policy/">広告表記ポリシー</a>をご覧ください。</p>
 <h2 id="apply"><small>APPLY</small>お申し込み・ご相談</h2>
-""" + form("shop", [("shop_name", "店舗名", "text", True), ("type", "業態", ["うどん居酒屋", "居酒屋", "うどん店", "バー・その他"], True),
+""" + form("shop", [("shop_name", "店舗名", "text", True), ("type", "業態", ("radio", ["飲食店・居酒屋", "バー・その他"]), True),
                   ("area", "エリア（市区町村まで）", "text", True), ("person", "ご担当者名", "text", True), ("email", "メールアドレス", "email", True),
-                  ("tel", "電話番号（任意）", "tel"), ("plan", "ご希望のプラン", ["掲載＋PR（月額9,800円）", "インフルエンサーPR", "SNS運用代行", "まずは相談したい"], True),
+                  ("tel", "電話番号（任意）", "tel"), ("plan", "ご希望のプラン", ["掲載＋PR（月額9,800円・税込）", "インフルエンサーPR", "SNS運用代行", "まずは相談したい"], True),
                   ("message", "ご質問・ご要望", "textarea")], "申し込む・相談する")
     page("for-shops/", "お店の方へ", body, desc="ヨリミチへの掲載・PRのご案内",
          hero=("anime03.jpg", "FOR SHOPS", "あなたのお店を、<br>今夜の寄り道先に。", "最初の掲載店を募集しています。"), current="for-shops/")
@@ -284,14 +290,14 @@ def static_pages():
 <h2><small>ABOUT</small>運営者情報</h2>
 <table><tr><th>サイト名</th><td>ヨリミチ</td></tr><tr><th>運営</th><td>ヨリミチ運営事務局（休肝日なんて知らねーよストア）</td></tr>
 <tr><th>事業内容</th><td>飲食店の紹介・PR支援、インフルエンサーとの仲介、SNS運用支援、オリジナルグッズの企画</td></tr>
-<tr><th>お問い合わせ</th><td><a href="../contact/">お問い合わせフォーム</a>／メール：［公開前に記載］</td></tr></table>""")
+<tr><th>お問い合わせ</th><td><a href="../contact/">お問い合わせフォーム</a>よりご連絡ください</td></tr></table>""")
     page("tokushoho/", "特定商取引法に基づく表記", """
 <h2><small>LEGAL</small>特定商取引法に基づく表記</h2>
 <table>
 <tr><th>販売業者</th><td>ヨリミチ運営事務局</td></tr>
 <tr><th>運営責任者・所在地・電話番号</th><td>ご請求があれば、遅滞なく電子メールにて開示いたします。<a href="../contact/">お問い合わせフォーム</a>からご連絡ください。</td></tr>
-<tr><th>メールアドレス</th><td>［公開前に記載］</td></tr>
-<tr><th>販売価格</th><td>各サービスのご案内ページに記載（税区分は確定後に記載）</td></tr>
+<tr><th>お問い合わせ先</th><td><a href="../contact/">お問い合わせフォーム</a>よりご連絡ください</td></tr>
+<tr><th>販売価格</th><td>掲載＋PRプラン：月額9,800円（税込）。その他のプランは個別にお見積りします。</td></tr>
 <tr><th>商品代金以外の必要料金</th><td>振込手数料などはお客様のご負担となります</td></tr>
 <tr><th>お支払い方法・時期</th><td>［確定後に記載］</td></tr>
 <tr><th>サービスの提供時期</th><td>お申し込み・お支払いの確認後、ご案内した時期から提供します</td></tr>
